@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>404. That’s an error.</title>
+
+<style>
+body {
+  background-color: black;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.glitch {
+  color: red;
+  font-size: 28px;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px #00ff00; }
+  25% { text-shadow: -2px -2px #ff00ff; }
+  50% { text-shadow: 2px -2px #00ffff; }
+  75% { text-shadow: -2px 2px #ffff00; }
+  100% { text-shadow: 2px 2px #00ff00; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background-color: #00ff00;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {opacity: 1;}
+  50% {opacity: 0;}
+  100% {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glitch">!!! SYSTEM ERROR 404 !!!</div>
+<br><br>
+
+<div id="terminal"></div><span class="cursor"></span>
+
+<script>
+const text = `
+> Connecting to personality server...
+> Searching for originality...
+> ERROR 404: Originality Not Found.
+> Scanning repository...
+> 0 original commits detected.
+> Behavior identified: Copy-Paste Dependency.
+> Entity classification: Low Effort Replica.
+> Warning: Unauthorized clone attempting to insult source.
+> Merge request rejected.
+> brain.exe stopped working.
+> FINAL STATUS: Source Code > Copycat.
+> Access permanently denied.
+`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("terminal").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 25);
+  }
+}
+typeWriter();
+</script>
+
+</body>
+</html>

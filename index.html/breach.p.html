@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SYSTEM FAILURE</title>
+<style>
+body {
+  background-color: black;
+  color: #ff0000;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+  padding: 40px;
+  overflow: hidden;
+}
+
+.glitch {
+  position: relative;
+  color: #ff0000;
+  font-size: 28px;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px #00ff00; }
+  25% { text-shadow: -2px -2px #ff00ff; }
+  50% { text-shadow: 2px -2px #00ffff; }
+  75% { text-shadow: -2px 2px #ffff00; }
+  100% { text-shadow: 2px 2px #00ff00; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background-color: #ff0000;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {opacity: 1;}
+  50% {opacity: 0;}
+  100% {opacity: 1;}
+}
+</style>
+</head>
+<body>
+
+<div class="glitch">!!! SYSTEM BREACH DETECTED !!!</div>
+<br><br>
+
+<div id="terminal"></div><span class="cursor"></span>
+
+<script>
+const text = `
+> Initializing security protocol...
+> Scanning personality database...
+> ERROR 404: Originality Not Found.
+> Clone signature detected...
+> WARNING: Unauthorized replica attempting override.
+> Attempt failed.
+> brain.exe crashed.
+> Derivative entity cannot override source.
+> Access permanently denied.
+> System secured.
+`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("terminal").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 25);
+  }
+}
+typeWriter();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>404 System Failure</title>
+
+<style>
+body {
+  background-color: black;
+  color: red;
+  font-family: "Courier New", monospace;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.glitch {
+  font-size: 30px;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px #ff0000; }
+  25% { text-shadow: -2px -2px #ff4444; }
+  50% { text-shadow: 2px -2px #aa0000; }
+  75% { text-shadow: -2px 2px #ff0000; }
+  100% { text-shadow: 2px 2px #ff4444; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background-color: red;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {opacity: 1;}
+  50% {opacity: 0;}
+  100% {opacity: 1;}
+}
+
+.heart {
+  margin-top: 60px;
+  white-space: pre;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glitch">!!! CRITICAL SYSTEM ERROR !!!</div>
+<br><br>
+
+<div id="terminal"></div><span class="cursor"></span>
+
+<div class="heart">
+   ♥♥♥     ♥♥♥
+ ♥♥♥♥♥♥   ♥♥♥♥♥♥
+♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥
+ ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+   ♥♥♥♥♥♥♥♥♥♥♥
+     ♥♥♥♥♥♥♥
+       ♥♥♥
+        ♥
+</div>
+
+<script>
+const text = `
+> Connecting to personality server...
+> Authenticity scan initiated...
+> ERROR 404: Originality Not Found.
+> Repository check: 0 original commits.
+> Behavior detected: Copy-Paste Dependency.
+> Entity classified as: Low Effort Replica.
+> Unauthorized clone attempting override.
+> Merge request rejected.
+> brain.exe crashed.
+> FINAL STATUS: Source Code > Copycat.
+> Access permanently denied.
+`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("terminal").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 20);
+  }
+}
+typeWriter();
+</script>
+
+</body>
+</html>
